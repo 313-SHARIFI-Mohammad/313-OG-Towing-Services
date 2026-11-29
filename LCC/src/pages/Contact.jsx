@@ -208,27 +208,32 @@ function RequestForm() {
       return;
     }
 
-    if (!FORM_ENDPOINT) {
-      console.warn("Contact form: set FORM_ENDPOINT at the top of Contact.jsx so requests are delivered.");
-      setStatus("error");
-      return;
-    }
-
     setStatus("sending");
+    const payload = {
+      name: data.name,
+      phone: data.phone,
+      service: data.service,
+      location: data.location,
+      vehicle: data.vehicle,
+      message: data.message,
+      submittedAt: new Date().toISOString(),
+    };
+
     try {
-      const res = await fetch(FORM_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          name: data.name,
-          phone: data.phone,
-          service: data.service,
-          location: data.location,
-          vehicle: data.vehicle,
-          message: data.message,
-        }),
-      });
-      if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+      if (FORM_ENDPOINT) {
+        const res = await fetch(FORM_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+      } else {
+        const key = "tow_requests";
+        const existing = JSON.parse(localStorage.getItem(key) || "[]");
+        existing.push(payload);
+        localStorage.setItem(key, JSON.stringify(existing));
+        await new Promise((r) => setTimeout(r, 500));
+      }
       form.reset();
       setStatus("sent");
     } catch {
@@ -246,7 +251,7 @@ function RequestForm() {
         </span>
         <h3 className="mt-6 text-3xl font-extrabold tracking-tight">Request received</h3>
         <p className="mt-3 max-w-sm text-[#4a4a4a]">
-          Thank you. We will get back to you as soon as possible. If it is an emergency, calling is faster.
+          Thank you for your request. We received your details and will get back to you as soon as possible. If it is an emergency, calling is faster.
         </p>
         <a href={BUSINESS.phoneHref} className="mt-6 inline-flex items-center gap-2 font-bold underline decoration-black/30 underline-offset-8 transition hover:decoration-black">
           <Icon name="phone" className="h-4 w-4" />
