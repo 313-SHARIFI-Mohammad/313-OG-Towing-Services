@@ -4,9 +4,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const BUSINESS = {
-  city: "Raleigh, NC",
-  phoneDisplay: "(919) 578-1870",
-  phoneHref: "tel:+19195781870",
+  city: "Springfield, IL",
+  phoneDisplay: "(555) 010-0137",
+  phoneHref: "tel:+15550100137",
 };
 
 // PLACEHOLDER PHOTOS: free stock photos from Unsplash (Unsplash License, no attribution required).

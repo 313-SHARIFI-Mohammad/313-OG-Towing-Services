@@ -2,7 +2,7 @@
 // Shared top navigation. Rendered once in App.jsx, so it shows on every page.
 import { useEffect, useState } from "react";
 
-const BUSINESS = { name: "On Green Enterprises" };
+const BUSINESS = { name: "Nimbus Towing" };
 
 const NAV_LEFT = [["Home", "home"], ["About", "about"], ["Services", "services"]];
 const NAV_RIGHT = [["Gallery", "gallery"], ["Reviews", "reviews"], ["Contact", "contact"]];
@@ -63,11 +63,11 @@ export default function Navbar() {
           className="flex items-center gap-3 lg:mx-14 lg:justify-self-center"
         >
           <span className="grid h-11 w-11 place-items-center rounded-md bg-[#FFC20E] text-xl font-extrabold italic text-[#1B1B1B]">
-            OG
+            NT
           </span>
           <span className="leading-none">
-            <span className="block text-2xl font-extrabold italic text-[#FFC20E]">ON GREEN</span>
-            <span className="mt-1 block text-[10px] tracking-[0.3em] text-white/70">TOWING SERVICES</span>
+            <span className="block text-2xl font-extrabold italic text-[#FFC20E]">NIMBUS</span>
+            <span className="mt-1 block text-[10px] tracking-[0.3em] text-white/70">ROADSIDE ASSISTANCE</span>
           </span>
         </a>
 

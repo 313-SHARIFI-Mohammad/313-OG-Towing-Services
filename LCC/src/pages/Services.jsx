@@ -4,10 +4,10 @@
 import { useEffect, useRef, useState } from "react";
 
 const BUSINESS = {
-  name: "On Green Enterprises",
-  city: "Raleigh, NC",
-  phoneDisplay: "(919) 578-1870",
-  phoneHref: "tel:+19195781870",
+  name: "Nimbus Towing",
+  city: "Springfield, IL",
+  phoneDisplay: "(555) 010-0137",
+  phoneHref: "tel:+15550100137",
 };
 
 // Banner photo: "A tow truck is driving on a street" by Zoshua Colah on Unsplash (free under the Unsplash License).

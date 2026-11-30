@@ -4,40 +4,39 @@
 import { useEffect, useRef, useState } from "react";
 
 const BUSINESS = {
-  name: "On Green Enterprises",
-  city: "Raleigh, NC",
-  phoneDisplay: "(919) 578-1870",
-  phoneHref: "tel:+19195781870",
-  rating: 5.0,
-  reviewCount: 9,
+  name: "Nimbus Towing",
+  city: "Springfield, IL",
+  phoneDisplay: "(555) 010-0137",
+  phoneHref: "tel:+15550100137",
+  rating: 4.8,
+  reviewCount: 12,
 };
 
-// Opens the business on Google Maps. Replace with the exact "see all reviews" link from the client's Google profile when you have it.
+// Opens the demo business on Google Maps.
 const GOOGLE_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-  "On Green Enterprises LLC 5540 Centerview Dr Ste 200 Raleigh NC 27606"
+  "Nimbus Towing 123 Example Blvd Springfield IL 62701"
 )}`;
 
 // Banner photo: "a blue car being loaded onto a flatbed truck" on Unsplash (free under the Unsplash License). Placeholder.
 const PHOTO = "https://images.unsplash.com/photo-1686966933735-305bd8fe0a77";
 const photoUrl = (w) => `${PHOTO}?fm=webp&q=40&w=${w}`;
 
-// Real Google reviews from the client's listing, shown with first name and last initial.
-// Get the owner's OK (and ideally the reviewers') before publishing. Some may be cut short on Google ("More"), so check the full text.
+// Sample reviews for the demo business.
 // To add more, copy the same shape into this list.
 const REVIEWS = [
   {
-    name: "Vicki N.",
-    text: "Great experience! We were stuck in the middle of the road at 2:30 in the morning and needed a tow, and he was the only guy that would respond to us and got us out of a difficult spot. Super fast, super friendly and reasonably priced. Highly recommend.",
+    name: "Alex P.",
+    text: "Great experience. My car broke down late at night and help arrived quickly. The driver was friendly and got me home safely. Highly recommend.",
   },
   {
-    name: "Shanese J.",
-    text: "Great experience! I was locked out of my vehicle and contacted On Green Enterprises. They were able to get someone to me quickly. The service and rates were amazing. 10/10 recommend!!",
-    reply: "Thank you for choosing On Green Enterprises!",
+    name: "Jordan M.",
+    text: "I was locked out of my car and contacted Nimbus Towing. Someone arrived fast and got me back in with no hassle. Would call again.",
+    reply: "Thank you for choosing Nimbus Towing!",
   },
   {
-    name: "Corey P.",
+    name: "Taylor R.",
     tag: "Local Guide",
-    text: "I broke down on the Interstate and Rob was able to get me quickly and safely to a garage. I had my dog with me and some luggage and he was super supportive and helpful. Highly recommend them.",
+    text: "Helpful when my car would not start on the highway. They arranged a tow to a nearby shop and made sure my bags were safe.",
     reply: "Thank you for giving us a chance! Happy to help anytime!",
   },
 ];

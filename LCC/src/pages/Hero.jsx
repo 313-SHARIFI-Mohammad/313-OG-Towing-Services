@@ -3,10 +3,10 @@
 import { useEffect, useRef } from "react";
 
 const BUSINESS = {
-  name: "On Green Enterprises",
-  phoneDisplay: ["(919)", "578-1870"],
-  phoneHref: "tel:+19195781870",
-  rating: "5.0",
+  name: "Nimbus Towing",
+  phoneDisplay: ["(555)", "010-0137"],
+  phoneHref: "tel:+15550100137",
+  rating: "4.8",
 };
 
 // Online photo: "a red car is on a flatbed tow truck" by Usman Malik on Unsplash (free under the Unsplash License).
@@ -129,7 +129,7 @@ export default function Hero() {
         <h1 className="max-w-5xl text-4xl uppercase leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
           <span className="block overflow-hidden pb-[0.12em]">
             <span className="hx-up block font-light" style={{ "--d": 100 }}>
-              Stuck in Raleigh?
+              Stuck in Springfield?
             </span>
           </span>
           <span className="block overflow-hidden pb-[0.12em]">

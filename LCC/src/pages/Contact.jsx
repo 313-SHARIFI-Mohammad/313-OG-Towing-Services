@@ -4,12 +4,12 @@
 import { useEffect, useRef, useState } from "react";
 
 const BUSINESS = {
-  name: "On Green Enterprises",
-  phoneDisplay: "(919) 578-1870",
-  phoneHref: "tel:+19195781870",
-  addressLines: ["5540 Centerview Dr, Ste 200", "Raleigh, NC 27606"],
-  addressFull: "5540 Centerview Dr Ste 200, Raleigh, NC 27606",
-  email: "", // add the client's business email here and it will appear on the page
+  name: "Nimbus Towing",
+  phoneDisplay: "(555) 010-0137",
+  phoneHref: "tel:+15550100137",
+  addressLines: ["123 Example Blvd, Suite 400", "Springfield, IL 62701"],
+  addressFull: "123 Example Blvd Suite 400, Springfield, IL 62701",
+  email: "hello@example.com",
 };
 
 // WHERE THE FORM SENDS REQUESTS. Paste the URL of a form service (Formspree, Web3Forms, ...) or of your own
@@ -281,7 +281,7 @@ function RequestForm() {
           <input {...props("name")} type="text" autoComplete="name" placeholder="Full name" className={inputCls} />
         </Field>
         <Field label="Phone number" name="phone" required error={errors.phone}>
-          <input {...props("phone")} type="tel" inputMode="tel" autoComplete="tel" placeholder="(919) 000-0000" className={inputCls} />
+          <input {...props("phone")} type="tel" inputMode="tel" autoComplete="tel" placeholder="(555) 000-0000" className={inputCls} />
         </Field>
       </div>
 
